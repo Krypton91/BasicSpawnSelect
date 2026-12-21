@@ -14,7 +14,7 @@ class CfgPatches
 			"DZ_Data",
 			"JM_CF_Scripts"
 		};
-	}
+	};
 };
 
 class CfgMods 
