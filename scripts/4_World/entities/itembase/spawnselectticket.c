@@ -1,7 +1,7 @@
 class BasicSpawnSelect_SpawnTicket_base extends ItemBase
 {
 	protected string 				m_TicketID;
-	protected ref SpawnSelectConfig m_ServerConfig;
+	protected autoptr SpawnSelectConfig m_ServerConfig;
 
 	void BasicSpawnSelect_SpawnTicket_base()
 	{

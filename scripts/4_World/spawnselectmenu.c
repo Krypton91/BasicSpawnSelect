@@ -29,7 +29,7 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
     protected CheckBoxWidget                        m_AdminUseItemInHandsBox;
 
     protected TextListboxWidget                     m_LocationList;
-    protected ref array<ref SpawnLocationObject>    m_PossibleSpawns;
+    protected autoptr array<autoptr SpawnLocationObject>    m_PossibleSpawns;
 
     void BasicSpawnSelectMenu()
     {
@@ -159,11 +159,7 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
 
     void UpdateMarker()
     {
-        local int row_index = m_LocationList.GetSelectedRow();
-        if(row_index)
-        {
-            HandleDrawSpotOnMap(row_index);
-        }
+        HandleDrawSpotOnMap(m_LocationList.GetSelectedRow());
     }
 
     void HideMenu()
@@ -181,7 +177,7 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
         {
             PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
             if(!player) return;
-            GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_TELEPORTMETOSPAWN", new Param2< ref SpawnLocationObject, PlayerBase >( m_selectedSpawn, player ), true);
+            GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_TELEPORTMETOSPAWN", new Param2< autoptr SpawnLocationObject, PlayerBase >( m_selectedSpawn, player ), true);
         }
         else
         {
@@ -197,7 +193,7 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
         {
             PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
             if(!player) return;
-                GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_TELEPORTMETOSPAWN", new Param2< ref SpawnLocationObject, PlayerBase >( m_selectedSpawn, player ), true);
+                GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_TELEPORTMETOSPAWN", new Param2< autoptr SpawnLocationObject, PlayerBase >( m_selectedSpawn, player ), true);
         }
         else
         {
@@ -207,6 +203,9 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
 
     void HandleDrawSpotOnMap(int rowindex)
     {
+        if(rowindex < 0)
+            return;
+        
         m_BasicSpawnMapWidget.ClearUserMarks();
         vector LocalSpawnMarkerPos = m_PossibleSpawns.Get(rowindex).GetExactSpot();
 		float LocalSpawnRadius = m_PossibleSpawns.Get(rowindex).GetExactRadius();
@@ -313,15 +312,15 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
                 local float SS_SpawnPosZ = m_AdminSpawnBoxPosZ.GetText().ToFloat();
                 local float SS_SpawnRad  = m_AdminSpawnLocRadiusBox.GetText().ToFloat();
                 local string SS_LocationName = m_AdminSpawnBoxLocationName.GetText();
-                local ref SpawnLocationObject newSpawnLocObj;
+                local SpawnLocationObject newSpawnLocObj;
                 if(SS_SpawnPosX && SS_SpawnPosY && SS_SpawnPosZ && SS_SpawnRad && SS_LocationName)
                 {
                     local vector SS_SpawnVec = Vector(SS_SpawnPosX, SS_SpawnPosY, SS_SpawnPosZ);
                     if(!SS_SpawnVec) return;
-                    newSpawnLocObj = new ref SpawnLocationObject(SS_LocationName, SS_SpawnVec, SS_SpawnRad);
+                    newSpawnLocObj = new autoptr SpawnLocationObject(SS_LocationName, SS_SpawnVec, SS_SpawnRad);
                     if(!m_AdminInsertAsSpawnTicketBox.IsChecked())
                     {
-                        GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_ADDNEWSPAWN", new Param1< ref SpawnLocationObject >( newSpawnLocObj ), true);
+                        GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_ADDNEWSPAWN", new Param1< autoptr SpawnLocationObject >( newSpawnLocObj ), true);
                         player.MessageStatus("[BasicSpawnSelect] -> SpawnLocation sucessfully created! Please Reload the config now!");
                     }
                     else
@@ -337,10 +336,10 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
                         if(SS_UseRad && SS_SpawnTicketName && SS_UseVec && newSpawnLocObj)
                         {
                             //string Classname, string Id, vector UsePosition, float UseRadius, ref array<ref SpawnLocationObject> Spawn
-                            ref array<ref SpawnLocationObject> newlocobjarray = new ref array<ref SpawnLocationObject>();
+                            array<autoptr SpawnLocationObject> newlocobjarray = new array<autoptr SpawnLocationObject>();
                             newlocobjarray.Insert(newSpawnLocObj);
-                            local ref SpawnTicketObject newSpawnTicketObj = new ref SpawnTicketObject(SS_SpawnTicketName, "NONE", SS_UseVec, SS_UseRad, newlocobjarray);
-                            GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_ADDNEWSPAWNTICKET", new Param1< ref SpawnTicketObject >( newSpawnTicketObj ), true);
+                            local SpawnTicketObject newSpawnTicketObj = new SpawnTicketObject(SS_SpawnTicketName, "NONE", SS_UseVec, SS_UseRad, newlocobjarray);
+                            GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_ADDNEWSPAWNTICKET", new Param1< autoptr SpawnTicketObject >( newSpawnTicketObj ), true);
                             player.MessageStatus("[BasicSpawnSelect] -> SpawnTicket sucessfully created!! Please Reload the config now!");
                         }
                         else
@@ -374,7 +373,7 @@ class BasicSpawnSelectMenu extends UIScriptedMenu
         {
             PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
             if(!player) return;
-            GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_DELETESPAWN", new Param1< ref SpawnLocationObject >( m_PossibleSpawns.Get(row_index) ), true);
+            GetRPCManager().SendRPC("BasicSpawnSelect", "SERVER_DELETESPAWN", new Param1< autoptr SpawnLocationObject >( m_PossibleSpawns.Get(row_index) ), true);
             player.MessageStatus("[BasicSpawnSelect] -> Spawn Deleted! Please reload the config now!");
         }
         else

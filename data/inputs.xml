@@ -2,7 +2,7 @@
 <modded_inputs>
     <inputs>
         <actions>
-            <input name="UABasicSpawnSelection" loc="AdminMenu" />
+            <input name="UABasicSpawnSelection" loc="BasicSpawnSelect_ToogleAdminMenu" />
         </actions>
     </inputs>
     <preset>

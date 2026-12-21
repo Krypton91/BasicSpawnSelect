@@ -1,8 +1,8 @@
 class PluginBasicSpawnSelectClient extends PluginBase
 {
-    protected ref BasicSpawnSelectMenu  m_SpawnMenu;
-    ref SpawnSelectConfig               m_ServerConfig;
-    protected bool                      m_Admin;
+    protected autoptr BasicSpawnSelectMenu  m_SpawnMenu;
+    autoptr SpawnSelectConfig               m_ServerConfig;
+    protected bool                          m_Admin;
 
     void PluginBasicSpawnSelectClient()
     {
@@ -12,18 +12,13 @@ class PluginBasicSpawnSelectClient extends PluginBase
     void ~PluginBasicSpawnSelectClient()
     {
         SpawnSelectConfigRecived = false;
-        if(m_SpawnMenu)
-            delete m_SpawnMenu;
-        if(m_ServerConfig)
-            delete m_ServerConfig;
-        
         GetGame().GetCallQueue(CALL_CATEGORY_GUI).Remove(this.TryToOpenSpawnSelectMenu);
     }
 
     void Init()
     {
         if(!m_ServerConfig)
-            m_ServerConfig = new ref SpawnSelectConfig();
+            m_ServerConfig = new SpawnSelectConfig;
 
         GetRPCManager().AddRPC("BasicSpawnSelect","ServerConfigResponse", this, SingleplayerExecutionType.Client);
         GetRPCManager().AddRPC("BasicSpawnSelect","OpenSpawnSelectMenu", this, SingleplayerExecutionType.Client);
@@ -61,7 +56,7 @@ class PluginBasicSpawnSelectClient extends PluginBase
     {
         if(type == CallType.Client)
         {
-            Param2<ref SpawnSelectConfig, bool> data;
+            Param2<autoptr SpawnSelectConfig, bool> data;
             if ( !ctx.Read( data ) ) return;
             m_ServerConfig = data.param1;
             m_Admin        = data.param2;
@@ -90,12 +85,12 @@ class PluginBasicSpawnSelectClient extends PluginBase
     }
 
     /* Getter & Setter Section */
-    ref array<ref SpawnTicketObject> GetPossibleSpawnTickets()
+    autoptr array<autoptr SpawnTicketObject> GetPossibleSpawnTickets()
     {
         return m_ServerConfig.SpawnTickets;
     }
     
-    ref array<ref SpawnLocationObject> GetPossibleServerSpawns()
+    autoptr array<autoptr SpawnLocationObject> GetPossibleServerSpawns()
     {
         if(m_ServerConfig.SpawnSystemMode == 2)
         {

@@ -1,8 +1,8 @@
 class PluginBasicSpawnSelectServer extends PluginBase
 {
-    protected ref SpawnSelectConfig         m_ServerConfig;
-    protected ref AdminSpawnSelectConfig    m_AdminConfig;
-    protected vector                        m_FreeSpawnSize = Vector(3,5,9);
+    protected autoptr SpawnSelectConfig         m_ServerConfig;
+    protected autoptr AdminSpawnSelectConfig    m_AdminConfig;
+    protected vector                            m_FreeSpawnSize = Vector(3,5,9);
     void PluginBasicSpawnSelectServer()
     {
         Init();
@@ -38,7 +38,7 @@ class PluginBasicSpawnSelectServer extends PluginBase
     {
         if(type == CallType.Server)
         {
-            Param2<ref SpawnLocationObject, PlayerBase> data;
+            Param2<autoptr SpawnLocationObject, PlayerBase> data;
             if ( !ctx.Read( data ) ) return;
                 
             SpawnLocationObject m_choosenSpawn = data.param1;
@@ -71,10 +71,10 @@ class PluginBasicSpawnSelectServer extends PluginBase
         {
             if(IsSenderSSAdmin(sender.GetPlainId()))
             {
-                Param1<ref SpawnTicketObject> data;
+                Param1<autoptr SpawnTicketObject> data;
                 if( !ctx.Read( data ) ) return;
 
-                ref SpawnTicketObject   m_newTicketObj = data.param1;
+                autoptr SpawnTicketObject   m_newTicketObj = data.param1;
                 //string Classname, string Id, vector UsePosition, float UseRadius, ref array<ref SpawnLocationObject> Spawn
                 m_ServerConfig.UpdateTickets(m_newTicketObj.GetClassName(), m_newTicketObj.GetId(), m_newTicketObj.GetUsePostion(), m_newTicketObj.GetUseRadius(), m_newTicketObj.GetLocationsFromTicket());
             }
@@ -91,10 +91,10 @@ class PluginBasicSpawnSelectServer extends PluginBase
         {
             if(IsSenderSSAdmin(sender.GetPlainId()))
             {
-                Param1<ref SpawnLocationObject> data;
+                Param1<autoptr SpawnLocationObject> data;
                 if( !ctx.Read( data ) ) return;
 
-                ref SpawnLocationObject   m_newLocationObj = data.param1;
+                SpawnLocationObject   m_newLocationObj = data.param1;
                 //string SpawnLocationName, vector SpawnLocation, float RandomRadius
                 m_ServerConfig.UpdateLocations(m_newLocationObj.GetName(), m_newLocationObj.GetExactSpot(), m_newLocationObj.GetExactRadius());
             }
@@ -111,10 +111,10 @@ class PluginBasicSpawnSelectServer extends PluginBase
         {
             if(IsSenderSSAdmin(sender.GetPlainId()))
             {
-                Param1<ref SpawnLocationObject> data;
+                Param1<autoptr SpawnLocationObject> data;
                 if( !ctx.Read( data ) ) return;
 
-                ref SpawnLocationObject   m_newLocationObj = data.param1;
+                SpawnLocationObject   m_newLocationObj = data.param1;
                 m_ServerConfig.DeleteLocation(m_newLocationObj.GetName(), m_newLocationObj.GetExactSpot(), m_newLocationObj.GetExactRadius());
             }
             else
@@ -152,7 +152,7 @@ class PluginBasicSpawnSelectServer extends PluginBase
         if(!identity)
             return;
         
-        GetRPCManager().SendRPC("BasicSpawnSelect", "ServerConfigResponse", new Param2< ref SpawnSelectConfig, bool >( m_ServerConfig, IsSenderSSAdmin(identity.GetPlainId())), true, identity);
+        GetRPCManager().SendRPC("BasicSpawnSelect", "ServerConfigResponse", new Param2< autoptr SpawnSelectConfig, bool >( m_ServerConfig, IsSenderSSAdmin(identity.GetPlainId())), true, identity);
         LogLine("Server Config sendet to player: " + identity.GetPlainId() + " name: " + identity.GetName());
     }
 

@@ -2,10 +2,10 @@ const protected static string m_SSAdminsPath = m_SSProfileDIR + m_SSConfigDIR + 
 
 class AdminSpawnSelectConfig
 {
-    ref TStringArray m_AdminSteamIDs;
+    autoptr TStringArray m_AdminSteamIDs;
     void AdminSpawnSelectConfig()
     {
-        m_AdminSteamIDs = new ref TStringArray();
+        m_AdminSteamIDs = new TStringArray;
     }
 
     void DefaultSettings()
@@ -24,9 +24,9 @@ class AdminSpawnSelectConfig
         JsonFileLoader<AdminSpawnSelectConfig>.JsonSaveFile(m_SSAdminsPath, this);
     }
 
-    static ref AdminSpawnSelectConfig LoadConfig()
+    static autoptr AdminSpawnSelectConfig LoadConfig()
     {
-        ref AdminSpawnSelectConfig settings = new AdminSpawnSelectConfig();
+        autoptr AdminSpawnSelectConfig settings = new AdminSpawnSelectConfig;
         if(!FileExist(m_SSConfigDIR))
             MakeDirectory(m_SSConfigDIR);
         if(FileExist(m_SSAdminsPath))
@@ -42,8 +42,8 @@ class AdminSpawnSelectConfig
 };
 
 /* Global Getter for config */
-static ref AdminSpawnSelectConfig g_AdminSpawnSelectConfig;
-static ref AdminSpawnSelectConfig GetAdminConfig() 
+static autoptr AdminSpawnSelectConfig g_AdminSpawnSelectConfig;
+static autoptr AdminSpawnSelectConfig GetAdminConfig() 
 {
     if (g_Game.IsServer() && !g_AdminSpawnSelectConfig) 
     {

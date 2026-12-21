@@ -2,11 +2,12 @@ modded class MissionGameplay extends MissionBase
 {
     override void OnKeyRelease(int key)
 	{
-        if(key == KeyCode.KC_ESCAPE && GetSpawnSelectClient().IsLocalPlayerAdmin())
+        super.OnKeyRelease(key);
+        
+        if(key == KeyCode.KC_ESCAPE && GetSpawnSelectClient() && GetSpawnSelectClient().IsLocalPlayerAdmin())
         {
             GetSpawnSelectClient().CloseSpawnMenu();
         }
-        super.OnKeyRelease(key);
     }
 
     override void OnUpdate(float timeslice) 
@@ -15,7 +16,7 @@ modded class MissionGameplay extends MissionBase
         if (GetUApi() && !m_UIManager.IsMenuOpen(MENU_CHAT_INPUT))
         {
             Input input = GetGame().GetInput();
-            if (input.LocalPress("UABasicSpawnSelection", false) && GetSpawnSelectClient().IsLocalPlayerAdmin())
+            if (input && input.LocalPress("UABasicSpawnSelection", false) && GetSpawnSelectClient() && GetSpawnSelectClient().IsLocalPlayerAdmin())
             {
                 GetSpawnSelectClient().OpenSpawnMenu();
             }

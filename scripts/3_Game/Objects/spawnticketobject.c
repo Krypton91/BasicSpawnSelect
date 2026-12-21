@@ -4,9 +4,9 @@ class SpawnTicketObject
     protected string                                m_ID;
     protected vector 				                m_UsePosition;
 	protected float 				                m_UseRadius;
-    protected ref array <ref SpawnLocationObject>   m_PossibleSpawn;
+    protected autoptr array <autoptr SpawnLocationObject>   m_PossibleSpawn;
 
-    void SpawnTicketObject(string Classname, string Id, vector UsePosition, float UseRadius, ref array<ref SpawnLocationObject> Spawn)
+    void SpawnTicketObject(string Classname, string Id, vector UsePosition, float UseRadius, autoptr array<autoptr SpawnLocationObject> Spawn)
     {
         m_classname = Classname;
         m_ID = Id;
@@ -49,7 +49,7 @@ class SpawnTicketObject
         return m_UseRadius;
     }
 
-    ref array <ref SpawnLocationObject> GetLocationsFromTicket()
+    autoptr array <autoptr SpawnLocationObject> GetLocationsFromTicket()
     {
         return m_PossibleSpawn;
     }
